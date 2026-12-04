@@ -54,7 +54,6 @@ export default function RoomsScreen() {
     <View style={styles.container}>
       <FlatList
         showsVerticalScrollIndicator={false}
-        // style={{ width: "100%" }}
         data={data}
         keyExtractor={(item) => {
           return item._id;
