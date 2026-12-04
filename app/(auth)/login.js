@@ -12,7 +12,6 @@ import {
 import { Ionicons } from "@react-native-vector-icons/ionicons"; // Bibliothèque d'icônes
 import { Link } from "expo-router"; // Permet de naviguer vers une autre page (équivalent de la balise <a>)
 import { Image } from "expo-image"; // Affiche des images optimisées (gère le SVG, cache, etc.)
-import { SafeAreaView } from "react-native-safe-area-context"; // Évite que le contenu passe sous l'encoche (notch) ou la barre du bas
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view"; // Conteneur défilant remonte écran pour éviter que le clavier ne masque les champs
 import axios from "axios"; // Permet d'envoyer des requêtes HTTP vers l'API
 import { AuthContext } from "../../context/AuthContext";
@@ -35,7 +34,7 @@ export default function LogInScreen() {
     }
     try {
       setIsLoading(true);
-      // // ⚠️ Simule une connexion pour tester le spinner
+      // // ⚠️ Pour simuler une connexion pour tester le spinner
       // await new Promise((resolve) => setTimeout(resolve, 3000));
 
       const { data } = await axios.post(
@@ -64,90 +63,88 @@ export default function LogInScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <KeyboardAwareScrollView
-        contentContainerStyle={styles.scrollContainer}
-        keyboardShouldPersistTaps="handled"
-      >
-        {/* BLOC 1 : LOGO */}
-        <View style={styles.logoSection}>
-          <Image
-            source={require("../../assets/airbnb-logo.svg")}
-            style={styles.logo}
-            contentFit="contain"
-          />
-          <Text style={styles.title}>Sign in</Text>
-        </View>
+    <KeyboardAwareScrollView
+      contentContainerStyle={styles.scrollContainer}
+      keyboardShouldPersistTaps="handled"
+    >
+      {/* BLOC 1 : LOGO */}
+      <View style={styles.logoSection}>
+        <Image
+          source={require("../../assets/airbnb-logo.svg")}
+          style={styles.logo}
+          contentFit="contain"
+        />
+        <Text style={styles.title}>Sign in</Text>
+      </View>
 
-        {/* BLOC 2 : CHAMPS DE SAISIE / INPUTS */}
-        <View style={styles.inputsSection}>
+      {/* BLOC 2 : CHAMPS DE SAISIE / INPUTS */}
+      <View style={styles.inputsSection}>
+        <TextInput
+          style={styles.input}
+          placeholder="email"
+          placeholderTextColor="#C7C7CD"
+          value={email}
+          onChangeText={(text) => {
+            setEmail(text);
+          }}
+          autoCapitalize="none" // Empêche la majuscule automatique
+          autoCorrect={false} // Désactive le correcteur orthographique
+          autoComplete="email" // Active le remplissage auto (iOS & Android)
+          keyboardType="email-address" // Affiche le clavier avec "@" et "."
+          returnKeyType="next" // Affiche le bouton "Suivant" sur le clavier
+        />
+        <View style={styles.passwordContainer}>
           <TextInput
             style={styles.input}
-            placeholder="email"
+            placeholder="password"
             placeholderTextColor="#C7C7CD"
-            value={email}
+            value={password}
             onChangeText={(text) => {
-              setEmail(text);
+              setPassword(text);
             }}
+            secureTextEntry={!showPassword} // Masque le texte saisi pour le mot de passe
             autoCapitalize="none" // Empêche la majuscule automatique
             autoCorrect={false} // Désactive le correcteur orthographique
-            autoComplete="email" // Active le remplissage auto (iOS & Android)
-            keyboardType="email-address" // Affiche le clavier avec "@" et "."
-            returnKeyType="next" // Affiche le bouton "Suivant" sur le clavier
+            autoComplete="current-password" // Active le remplissage auto du mot de passe (iOS & Android)
+            returnKeyType="done" // Affiche le bouton "Terminé" sur le clavier
           />
-          <View style={styles.passwordContainer}>
-            <TextInput
-              style={styles.input}
-              placeholder="password"
-              placeholderTextColor="#C7C7CD"
-              value={password}
-              onChangeText={(text) => {
-                setPassword(text);
-              }}
-              secureTextEntry={!showPassword} // Masque le texte saisi pour le mot de passe
-              autoCapitalize="none" // Empêche la majuscule automatique
-              autoCorrect={false} // Désactive le correcteur orthographique
-              autoComplete="current-password" // Active le remplissage auto du mot de passe (iOS & Android)
-              returnKeyType="done" // Affiche le bouton "Terminé" sur le clavier
-            />
-            <Pressable
-              onPress={() => setShowPassword(!showPassword)}
-              style={styles.buttonEyeIcon}
-            >
-              <Ionicons
-                style={styles.eyeIcon}
-                name={showPassword ? "eye-off-outline" : "eye-outline"}
-              />
-            </Pressable>
-          </View>
-        </View>
-
-        {/* BLOC 3 : MESSAGE D'ERREUR + BOUTONS D'ACTION */}
-        <View style={styles.actionsSection}>
-          <View style={styles.errorContainer}>
-            {errorMessage ? (
-              <Text style={styles.errorMessage}>{errorMessage}</Text>
-            ) : null}
-          </View>
-
-          <TouchableOpacity
-            style={[styles.button, isLoading && styles.buttonDisabled]}
-            onPress={handleLogin}
-            disabled={isLoading}
+          <Pressable
+            onPress={() => setShowPassword(!showPassword)}
+            style={styles.buttonEyeIcon}
           >
-            {isLoading ? (
-              <ActivityIndicator size="small" color="#FF5A5F" />
-            ) : (
-              <Text style={styles.buttonText}>Sign in</Text>
-            )}
-          </TouchableOpacity>
-
-          <Link href="/signup" style={styles.link}>
-            <Text style={styles.linkText}>No account? Register</Text>
-          </Link>
+            <Ionicons
+              style={styles.eyeIcon}
+              name={showPassword ? "eye-off-outline" : "eye-outline"}
+            />
+          </Pressable>
         </View>
-      </KeyboardAwareScrollView>
-    </SafeAreaView>
+      </View>
+
+      {/* BLOC 3 : MESSAGE D'ERREUR + BOUTONS D'ACTION */}
+      <View style={styles.actionsSection}>
+        <View style={styles.errorContainer}>
+          {errorMessage ? (
+            <Text style={styles.errorMessage}>{errorMessage}</Text>
+          ) : null}
+        </View>
+
+        <TouchableOpacity
+          style={[styles.button, isLoading && styles.buttonDisabled]}
+          onPress={handleLogin}
+          disabled={isLoading}
+        >
+          {isLoading ? (
+            <ActivityIndicator size="small" color="#FF5A5F" />
+          ) : (
+            <Text style={styles.buttonText}>Sign in</Text>
+          )}
+        </TouchableOpacity>
+
+        <Link href="/signup" style={styles.link}>
+          <Text style={styles.linkText}>No account? Register</Text>
+        </Link>
+      </View>
+    </KeyboardAwareScrollView>
   );
 }
 

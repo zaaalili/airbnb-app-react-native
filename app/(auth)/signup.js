@@ -12,7 +12,6 @@ import {
 import { Ionicons } from "@react-native-vector-icons/ionicons";
 import { Link } from "expo-router";
 import { Image } from "expo-image";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import axios from "axios";
 import { AuthContext } from "../../context/AuthContext";
@@ -47,7 +46,7 @@ export default function SignUpScreen() {
 
     try {
       setIsLoading(true);
-      // // ⚠️ Simule une connexion pour tester le spinner
+      // // ⚠️ Pour simuler une connexion pour tester le spinner
       // await new Promise((resolve) => setTimeout(resolve, 3000));
 
       const { data } = await axios.post(
@@ -81,153 +80,145 @@ export default function SignUpScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <KeyboardAwareScrollView
-        contentContainerStyle={styles.scrollContainer}
-        keyboardShouldPersistTaps="handled"
-      >
-        {/* BLOC 1 : LOGO */}
-        <View style={styles.logoSection}>
-          <Image
-            source={require("../../assets/airbnb-logo.svg")}
-            style={styles.logo}
-            contentFit="contain"
-          />
-          <Text style={styles.title}>Sign up</Text>
-        </View>
+    <KeyboardAwareScrollView
+      contentContainerStyle={styles.scrollContainer}
+      keyboardShouldPersistTaps="handled"
+    >
+      {/* BLOC 1 : LOGO */}
+      <View style={styles.logoSection}>
+        <Image
+          source={require("../../assets/airbnb-logo.svg")}
+          style={styles.logo}
+          contentFit="contain"
+        />
+        <Text style={styles.title}>Sign up</Text>
+      </View>
 
-        {/* BLOC 2 : CHAMPS DE SAISIE / INPUTS */}
-        <View style={styles.inputsSection}>
+      {/* BLOC 2 : CHAMPS DE SAISIE / INPUTS */}
+      <View style={styles.inputsSection}>
+        <TextInput
+          style={styles.input}
+          placeholder="email"
+          placeholderTextColor="#C7C7CD"
+          value={email}
+          onChangeText={(text) => {
+            setEmail(text);
+          }}
+          autoCapitalize="none" // Empêche la majuscule automatique
+          autoCorrect={false} // Désactive le correcteur orthographique
+          autoComplete="email" // Active le remplissage auto (iOS & Android)
+          keyboardType="email-address" // Affiche le clavier avec "@" et "."
+          returnKeyType="done" // Affiche le bouton "Suivant" sur le clavier
+        />
+        <TextInput
+          style={styles.input}
+          placeholder="username"
+          placeholderTextColor="#C7C7CD"
+          value={username}
+          onChangeText={(text) => {
+            setUsername(text);
+          }}
+          autoCapitalize="none" // Empêche la majuscule automatique
+          autoCorrect={false} // Désactive le correcteur orthographique
+          autoComplete="username" // Active le remplissage auto (iOS & Android)
+          keyboardType="email-address" // Affiche le clavier avec "@" et "."
+          returnKeyType="done" // Affiche le bouton "Suivant" sur le clavier
+        />
+        <TextInput
+          style={styles.inputDescription}
+          placeholder="Describe yourself in a few words..."
+          placeholderTextColor="#C7C7CD"
+          value={description}
+          onChangeText={(text) => {
+            setDescription(text.replace(/\n/g, " ").replace(/ {2,}/g, " ")); // Empêche tout saut de ligne (même en copiant-collant)
+          }}
+          multiline={true} // Permet d'écrire sur plusieurs lignes
+          numberOfLines={4} // Définit le nombre de lignes visibles par défaut (surtout sur Android)
+          maxLength={200} // Limite la saisie à 200 caractères
+          textAlignVertical="top" // Aligne le texte en haut à gauche sur Android (iOS déjà par défaut)
+          returnKeyType="done" // Affiche "Terminé" à la place de la touche Entrée
+        />
+        <View style={styles.passwordContainer}>
           <TextInput
             style={styles.input}
-            placeholder="email"
+            placeholder="password"
             placeholderTextColor="#C7C7CD"
-            value={email}
+            value={password}
             onChangeText={(text) => {
-              setEmail(text);
+              setPassword(text);
             }}
+            secureTextEntry={!showPassword} // Masque la confirmation du mot de passe
             autoCapitalize="none" // Empêche la majuscule automatique
             autoCorrect={false} // Désactive le correcteur orthographique
-            autoComplete="email" // Active le remplissage auto (iOS & Android)
-            keyboardType="email-address" // Affiche le clavier avec "@" et "."
+            autoComplete="new-password" // Indique un nouveau mot de passe (iOS & Android)
             returnKeyType="done" // Affiche le bouton "Suivant" sur le clavier
           />
-          <TextInput
-            style={styles.input}
-            placeholder="username"
-            placeholderTextColor="#C7C7CD"
-            value={username}
-            onChangeText={(text) => {
-              setUsername(text);
-            }}
-            autoCapitalize="none" // Empêche la majuscule automatique
-            autoCorrect={false} // Désactive le correcteur orthographique
-            autoComplete="username" // Active le remplissage auto (iOS & Android)
-            keyboardType="email-address" // Affiche le clavier avec "@" et "."
-            returnKeyType="done" // Affiche le bouton "Suivant" sur le clavier
-          />
-          <TextInput
-            style={styles.inputDescription}
-            placeholder="Describe yourself in a few words..."
-            placeholderTextColor="#C7C7CD"
-            value={description}
-            onChangeText={(text) => {
-              setDescription(text.replace(/\n/g, " ").replace(/ {2,}/g, " ")); // Empêche tout saut de ligne (même en copiant-collant)
-            }}
-            multiline={true} // Permet d'écrire sur plusieurs lignes
-            numberOfLines={4} // Définit le nombre de lignes visibles par défaut (surtout sur Android)
-            maxLength={200} // Limite la saisie à 200 caractères
-            textAlignVertical="top" // Aligne le texte en haut à gauche sur Android (iOS déjà par défaut)
-            returnKeyType="done" // Affiche "Terminé" à la place de la touche Entrée
-          />
-          <View style={styles.passwordContainer}>
-            <TextInput
-              style={styles.input}
-              placeholder="password"
-              placeholderTextColor="#C7C7CD"
-              value={password}
-              onChangeText={(text) => {
-                setPassword(text);
-              }}
-              secureTextEntry={!showPassword} // Masque la confirmation du mot de passe
-              autoCapitalize="none" // Empêche la majuscule automatique
-              autoCorrect={false} // Désactive le correcteur orthographique
-              autoComplete="new-password" // Indique un nouveau mot de passe (iOS & Android)
-              returnKeyType="done" // Affiche le bouton "Suivant" sur le clavier
-            />
-            <Pressable
-              onPress={() => setShowPassword(!showPassword)}
-              style={styles.buttonEyeIcon}
-            >
-              <Ionicons
-                style={styles.eyeIcon}
-                name={showPassword ? "eye-off-outline" : "eye-outline"}
-              />
-            </Pressable>
-          </View>
-          <View style={styles.passwordContainer}>
-            <TextInput
-              style={styles.input}
-              placeholder="confirm password"
-              placeholderTextColor="#C7C7CD"
-              value={confirmPassword}
-              onChangeText={(text) => {
-                setConfirmPassword(text);
-              }}
-              secureTextEntry={!showConfirmPassword} // Masque le texte saisi pour la confirmation du mot de passe
-              autoCapitalize="none" // Empêche la majuscule automatique
-              autoCorrect={false} // Désactive le correcteur orthographique
-              autoComplete="new-password" // Indique un nouveau mot de passe (iOS & Android)
-              returnKeyType="done" // Affiche le bouton "Suivant" sur le clavier
-            />
-            <Pressable
-              onPress={() => setShowConfirmPassword(!showConfirmPassword)}
-              style={styles.buttonEyeIcon}
-            >
-              <Ionicons
-                style={styles.eyeIcon}
-                name={showConfirmPassword ? "eye-off-outline" : "eye-outline"}
-              />
-            </Pressable>
-          </View>
-        </View>
-
-        {/* BLOC 3 : MESSAGE D'ERREUR + BOUTONS D'ACTION */}
-        <View style={styles.actionsSection}>
-          <View style={styles.errorContainer}>
-            {errorMessage ? (
-              <Text style={styles.errorMessage}>{errorMessage}</Text>
-            ) : null}
-          </View>
-
-          <TouchableOpacity
-            style={[styles.button, isLoading && styles.buttonDisabled]}
-            onPress={handleSignup}
-            disabled={isLoading}
+          <Pressable
+            onPress={() => setShowPassword(!showPassword)}
+            style={styles.buttonEyeIcon}
           >
-            {isLoading ? (
-              <ActivityIndicator size="small" color="#FF5A5F" />
-            ) : (
-              <Text style={styles.buttonText}>Sign up</Text>
-            )}
-          </TouchableOpacity>
-
-          <Link href="/login" style={styles.link}>
-            <Text style={styles.linkText}>
-              Already have an account? Sign in
-            </Text>
-          </Link>
+            <Ionicons
+              style={styles.eyeIcon}
+              name={showPassword ? "eye-off-outline" : "eye-outline"}
+            />
+          </Pressable>
         </View>
-      </KeyboardAwareScrollView>
-    </SafeAreaView>
+        <View style={styles.passwordContainer}>
+          <TextInput
+            style={styles.input}
+            placeholder="confirm password"
+            placeholderTextColor="#C7C7CD"
+            value={confirmPassword}
+            onChangeText={(text) => {
+              setConfirmPassword(text);
+            }}
+            secureTextEntry={!showConfirmPassword} // Masque le texte saisi pour la confirmation du mot de passe
+            autoCapitalize="none" // Empêche la majuscule automatique
+            autoCorrect={false} // Désactive le correcteur orthographique
+            autoComplete="new-password" // Indique un nouveau mot de passe (iOS & Android)
+            returnKeyType="done" // Affiche le bouton "Suivant" sur le clavier
+          />
+          <Pressable
+            onPress={() => setShowConfirmPassword(!showConfirmPassword)}
+            style={styles.buttonEyeIcon}
+          >
+            <Ionicons
+              style={styles.eyeIcon}
+              name={showConfirmPassword ? "eye-off-outline" : "eye-outline"}
+            />
+          </Pressable>
+        </View>
+      </View>
+
+      {/* BLOC 3 : MESSAGE D'ERREUR + BOUTONS D'ACTION */}
+      <View style={styles.actionsSection}>
+        <View style={styles.errorContainer}>
+          {errorMessage ? (
+            <Text style={styles.errorMessage}>{errorMessage}</Text>
+          ) : null}
+        </View>
+
+        <TouchableOpacity
+          style={[styles.button, isLoading && styles.buttonDisabled]}
+          onPress={handleSignup}
+          disabled={isLoading}
+        >
+          {isLoading ? (
+            <ActivityIndicator size="small" color="#FF5A5F" />
+          ) : (
+            <Text style={styles.buttonText}>Sign up</Text>
+          )}
+        </TouchableOpacity>
+
+        <Link href="/login" style={styles.link}>
+          <Text style={styles.linkText}>Already have an account? Sign in</Text>
+        </Link>
+      </View>
+    </KeyboardAwareScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  safeArea: {
-    flex: 1,
-    backgroundColor: "#fff",
-  },
   scrollContainer: {
     flexGrow: 1,
     backgroundColor: "#fff",
