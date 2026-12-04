@@ -1,8 +1,12 @@
 import { Stack } from "expo-router";
-import { StyleSheet } from "react-native";
+import { StyleSheet, View, Text } from "react-native";
 import { Image } from "expo-image";
+import { Ionicons } from "@react-native-vector-icons/ionicons";
+import { useRouter } from "expo-router";
 
 export default function HomeLayout() {
+  const router = useRouter();
+
   return (
     <Stack
       screenOptions={{
@@ -22,15 +26,17 @@ export default function HomeLayout() {
         name="room"
         options={{
           headerLeft: () => (
-            <View style={{ flexDirection: "row", alignItems: "center" }}>
+            <View style={styles.headerLeft}>
               <Ionicons
                 name="arrow-back"
                 size={24}
-                color="black"
+                color="#717171"
                 onPress={() => {
                   router.back();
                 }}
               />
+              {/* Mettre un Pressable pour que le texte soit aussi détecté (en plus de l'icone) */}
+              {/* <Text style={styles.headerLeftText}>Back</Text> */}
             </View>
           ),
         }}
@@ -50,4 +56,13 @@ const styles = StyleSheet.create({
     height: 35,
     tintColor: "#FF5A5F",
   },
+  headerLeft: {
+    // flexDirection: "row",
+    alignItems: "center",
+    // gap: 5,
+    // paddingRight: 10,
+  },
+  // headerLeftText: {
+  //   color: "#717171",
+  // },
 });

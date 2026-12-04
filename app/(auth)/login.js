@@ -176,7 +176,7 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
   },
   inputsSection: {
-    width: "100%", // 👈 Empêche les inputs de rétrécir ou bouger
+    width: "100%",
   },
   input: {
     backgroundColor: "#fff",

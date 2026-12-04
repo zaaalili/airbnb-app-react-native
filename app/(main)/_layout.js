@@ -1,9 +1,6 @@
 import { Tabs } from "expo-router";
-import { Image } from "expo-image"; // Affiche des images optimisées (gère le SVG, cache, etc.)
-import { Ionicons } from "@react-native-vector-icons/ionicons"; // Bibliothèque d'icônes
-
-// import { FontAwesome } from "@react-native-vector-icons/font-awesome";
-// import { FontAwesome } from "@expo/vector-icons";
+import { Image } from "expo-image";
+import { Ionicons } from "@react-native-vector-icons/ionicons";
 
 export default function MainLayout() {
   return (
