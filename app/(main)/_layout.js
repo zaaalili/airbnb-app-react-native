@@ -1,4 +1,5 @@
 import { Tabs } from "expo-router";
+import { StyleSheet } from "react-native"; // <-- 1. Import ajouté
 import { Image } from "expo-image";
 import { Ionicons } from "@react-native-vector-icons/ionicons";
 
@@ -6,12 +7,15 @@ export default function MainLayout() {
   return (
     <Tabs
       screenOptions={{
-        headerTitle: () => {
+        headerTitleAlign: "center",
+        headerStyle: styles.header,
+        headerTitle: () => (
           <Image
             source={require("../../assets/airbnb-logo.svg")}
-            style={{ width: 30, height: 30 }}
-          />;
-        },
+            style={styles.logo}
+            contentFit="contain"
+          />
+        ),
         tabBarActiveTintColor: "#FF5A5F",
       }}
     >
@@ -28,7 +32,6 @@ export default function MainLayout() {
       <Tabs.Screen
         name="map"
         options={{
-          headerShown: false,
           title: "Around me",
           tabBarIcon: ({ color }) => (
             <Ionicons name="location" size={24} color={color} />
@@ -38,7 +41,6 @@ export default function MainLayout() {
       <Tabs.Screen
         name="profile"
         options={{
-          headerShown: false,
           title: "My profile",
           tabBarIcon: ({ color }) => (
             <Ionicons name="person" size={24} color={color} />
@@ -48,3 +50,18 @@ export default function MainLayout() {
     </Tabs>
   );
 }
+
+const styles = StyleSheet.create({
+  header: {
+    backgroundColor: "#fff",
+    height: 116,
+    borderBottomWidth: 0.1,
+    borderBottomColor: "#E0E0E0",
+  },
+  logo: {
+    width: 35,
+    height: 35,
+    tintColor: "#FF5A5F",
+    marginBottom: 11,
+  },
+});
